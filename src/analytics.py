@@ -6,6 +6,8 @@ state: the CLI owns the expense list and the budgets dict and passes
 them in on every call.
 """
 
+import math
+
 from validators import (
     VALID_CATEGORIES,
     validate_amount,
@@ -91,10 +93,14 @@ def check_budget_status(spent, budget):
     zero or negative budget, or a negative spent amount.
     """
     clean_budget = validate_amount(budget)
+    if isinstance(spent, bool):
+        raise ValueError("Spent amount must be a number.")
     try:
         spent_amount = float(spent)
     except (TypeError, ValueError):
         raise ValueError("Spent amount must be a number.") from None
+    if not math.isfinite(spent_amount):
+        raise ValueError("Spent amount must be a finite number.")
     if spent_amount < 0:
         raise ValueError("Spent amount cannot be negative.")
     ratio = spent_amount / clean_budget

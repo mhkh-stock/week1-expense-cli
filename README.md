@@ -156,7 +156,7 @@ asks again instead of crashing.
 
 ## Tests
 
-12 assert-based tests covering totals, empty-list safety, budget
+14 assert-based tests covering totals, empty-list safety, non-finite amounts, budget
 warning thresholds (80% and 100% boundaries), and validation
 rejections. Run from the project root:
 

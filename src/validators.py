@@ -6,6 +6,7 @@ the terminal; the CLI decides how to present the error.
 """
 
 from datetime import datetime
+import math
 import re
 
 # Valid categories, kept in a set for O(1) lookup.
@@ -25,10 +26,14 @@ def validate_amount(value):
     Accepts a string or a number. Raises ValueError for text that is
     not a number, and for zero or negative amounts.
     """
+    if isinstance(value, bool):
+        raise ValueError("Amount must be a number, e.g. 1250.00.")
     try:
         amount = float(value)
     except (TypeError, ValueError):
         raise ValueError("Amount must be a number, e.g. 1250.00.") from None
+    if not math.isfinite(amount):
+        raise ValueError("Amount must be a finite number, e.g. 1250.00.")
     if amount <= 0:
         raise ValueError("Amount must be greater than zero.")
     return amount

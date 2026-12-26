@@ -158,6 +158,24 @@ def test_validate_category_rejects_unknown_and_normalises_case():
     assert validate_category("  TRANSPORT ") == "Transport"
 
 
+def test_validate_amount_rejects_non_finite_and_bool():
+    for bad in ("nan", "inf", "-inf", float("nan"), float("inf"), True):
+        try:
+            validate_amount(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"validate_amount({bad!r}) should have raised")
+
+
+def test_budget_status_rejects_non_finite_spent():
+    for bad in (float("nan"), float("inf"), True):
+        try:
+            check_budget_status(bad, 100)
+        except ValueError:
+            continue
+        raise AssertionError(f"check_budget_status({bad!r}) should have raised")
+
+
 def run_tests():
     """Run every test_ function and print a PASS/FAIL summary."""
     tests = [value for name, value in sorted(globals().items())
